@@ -3,783 +3,363 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>WAVE PRD | Wave Productions</title>
-
+<title>WAVE PRD — Wave Productions</title>
 <style>
-
-/* =========================
-   GLOBAL
-========================= */
-
 :root {
-    --blue: #168dce;
-    --light-blue: #75d7ff;
-    --dark-blue: #061b32;
-    --glass: rgba(140, 210, 255, 0.13);
-    --border: rgba(190, 230, 255, 0.45);
-    --white: #f4faff;
+  --text: #315d61;
+  --soft-text: #63888a;
+  --glass: rgba(255,255,255,.66);
+  --border: rgba(255,255,255,.95);
 }
-
-* {
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-    margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    color: var(--white);
-
-    background:
-        radial-gradient(ellipse at top, #164c75 0%, transparent 55%),
-        linear-gradient(145deg, #061524, #0b2944 55%, #03101d);
-
-    background-attachment: fixed;
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 15% 10%, #fff 0, transparent 32%),
+    radial-gradient(circle at 85% 30%, #c8eee2 0, transparent 35%),
+    radial-gradient(circle at 60% 85%, #c9e9f5 0, transparent 40%),
+    linear-gradient(135deg,#d9f2ed,#d9eff9,#eaf5e7);
+  background-attachment: fixed;
 }
-
-/* =========================
-   GLASS EFFECT
-========================= */
-
-.glass {
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.19),
-        rgba(100,190,255,0.08) 45%,
-        rgba(0,20,50,0.3)
-    );
-
-    border: 1px solid var(--border);
-
-    box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.45),
-        0 8px 25px rgba(0,0,0,0.35);
-
-    backdrop-filter: blur(15px);
-    -webkit-backdrop-filter: blur(15px);
-}
-
-/* =========================
-   HEADER
-========================= */
+a { color: inherit; text-decoration: none; }
+.container { width: min(1080px,92%); margin: auto; }
 
 header {
-    position: sticky;
-    top: 12px;
-    z-index: 100;
-
-    width: calc(100% - 36px);
-    max-width: 1200px;
-    margin: 12px auto;
-
-    border-radius: 15px;
-    overflow: hidden;
+  position: sticky;
+  top: 12px;
+  z-index: 10;
+  width: min(1080px,94%);
+  margin: 12px auto;
+  padding: 13px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: rgba(255,255,255,.68);
+  border: 1px solid white;
+  border-radius: 22px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(67,140,145,.13);
 }
-
-.nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    padding: 15px 25px;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(170,225,255,0.28),
-        rgba(20,90,145,0.35)
-    );
-}
-
-.logo {
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: 3px;
-
-    text-shadow: 0 2px 5px #000;
-}
-
-.logo span {
-    color: var(--light-blue);
-}
-
-nav {
-    display: flex;
-    gap: 20px;
-}
-
+.logo { font-size: 20px; font-weight: 900; letter-spacing: 3px; }
+nav { display: flex; gap: 8px; flex-wrap: wrap; }
 nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-
-    padding: 9px 14px;
-    border-radius: 8px;
-
-    transition: 0.2s;
+  padding: 9px 13px;
+  border-radius: 13px;
+  font-size: 13px;
+  color: var(--soft-text);
 }
-
-nav a:hover {
-    background: linear-gradient(
-        #8cddff,
-        #1678b8 50%,
-        #075080
-    );
-
-    box-shadow:
-        inset 0 1px 2px white,
-        0 2px 8px black;
-}
-
-/* =========================
-   MAIN LAYOUT
-========================= */
-
-.container {
-    max-width: 1100px;
-    margin: auto;
-    padding: 25px;
-}
-
-section {
-    margin: 35px 0;
-    padding: 30px;
-
-    border-radius: 18px;
-}
-
-h1, h2, h3 {
-    text-shadow: 0 2px 5px rgba(0,0,0,0.6);
-}
-
-h2 {
-    font-size: 27px;
-}
-
-.subtitle {
-    color: #b8e7ff;
-    line-height: 1.7;
-}
-
-/* =========================
-   HERO
-========================= */
+nav a:hover { background: white; }
 
 .hero {
-    min-height: 380px;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-
-    background:
-        radial-gradient(
-            ellipse at center,
-            rgba(55,170,230,0.3),
-            transparent 70%
-        ),
-        linear-gradient(
-            135deg,
-            rgba(255,255,255,0.15),
-            rgba(0,30,70,0.4)
-        );
+  text-align: center;
+  padding: 110px 15px 85px;
 }
-
-.hero h1 {
-    font-size: clamp(45px, 9vw, 85px);
-    margin: 0;
-
-    letter-spacing: 9px;
-
-    background: linear-gradient(
-        white,
-        #a4e7ff 45%,
-        #2789c5 75%,
-        white
-    );
-
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-
-    filter: drop-shadow(0 4px 5px #001b32);
+.eyebrow {
+  display: inline-block;
+  padding: 9px 16px;
+  border: 1px solid white;
+  border-radius: 30px;
+  background: rgba(255,255,255,.65);
+  font-size: 11px;
+  letter-spacing: 2px;
 }
-
+h1 {
+  font-size: clamp(55px,10vw,100px);
+  margin: 25px 0 8px;
+  letter-spacing: 8px;
+  color: #43858a;
+  text-shadow: 0 3px white, 0 9px 25px #8fc8c7;
+}
+.hero h2 { font-size: 21px; font-weight: 500; color: #5b9293; }
 .hero p {
-    max-width: 600px;
-    line-height: 1.8;
-    color: #d5f2ff;
+  max-width: 620px;
+  margin: 20px auto;
+  line-height: 1.8;
+  color: var(--soft-text);
 }
-
-/* =========================
-   GLOSSY BUTTONS
-========================= */
-
 .button {
-    display: inline-block;
-
-    padding: 12px 24px;
-    margin: 8px;
-
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-
-    border-radius: 10px;
-    border: 1px solid #a9eaff;
-
-    background: linear-gradient(
-        to bottom,
-        #9ce7ff 0%,
-        #279dd9 48%,
-        #08639e 52%,
-        #03416f 100%
-    );
-
-    box-shadow:
-        inset 0 2px 3px rgba(255,255,255,0.8),
-        inset 0 -2px 4px rgba(0,0,0,0.3),
-        0 4px 10px rgba(0,0,0,0.4);
-
-    transition: 0.2s;
+  display: inline-block;
+  padding: 13px 21px;
+  margin: 5px;
+  border-radius: 15px;
+  border: 1px solid white;
+  font-weight: 700;
+  font-size: 13px;
+  background: linear-gradient(#fff,#e0f5f0);
+  box-shadow: inset 0 2px white,0 6px 16px #77b7b333;
+  transition: .2s;
+}
+.button:hover { transform: translateY(-3px); }
+.primary {
+  color: white;
+  background: linear-gradient(#9cddd7,#69b9c2);
+  text-shadow: 0 1px 2px #478b91;
 }
 
-.button:hover {
-    filter: brightness(1.2);
-    transform: translateY(-2px);
+section { padding: 28px 0 45px; }
+.section-title { margin-bottom: 18px; }
+.section-title h2 { font-size: 25px; margin: 0; }
+.section-title p { color: #7a9b9b; font-size: 13px; }
+
+.glass {
+  background: linear-gradient(135deg,rgba(255,255,255,.8),rgba(255,255,255,.43));
+  border: 1px solid white;
+  border-radius: 25px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 15px 40px rgba(69,137,143,.13),inset 0 1px white;
 }
-
-/* =========================
-   CHECKERED IMAGE PLACEHOLDERS
-========================= */
-
-.image-placeholder {
-    width: 100%;
-    min-height: 190px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-
-    color: #e5f7ff;
-    font-size: 14px;
-    font-weight: bold;
-    text-align: center;
-
-    border: 2px solid rgba(180,225,255,0.6);
-    border-radius: 12px;
-
-    background-color: #17364c;
-
-    background-image:
-        linear-gradient(45deg, #284b63 25%, transparent 25%),
-        linear-gradient(-45deg, #284b63 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #284b63 75%),
-        linear-gradient(-45deg, transparent 75%, #284b63 75%);
-
-    background-size: 32px 32px;
-
-    box-shadow:
-        inset 0 2px 8px rgba(0,0,0,0.5),
-        0 4px 10px rgba(0,0,0,0.3);
+.feature {
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
 }
-
-.image-placeholder span {
-    background: rgba(0,15,30,0.8);
-    padding: 8px 14px;
-    border-radius: 6px;
+.artwork {
+  min-height: 280px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  color: white;
+  text-align: center;
+  background:
+    radial-gradient(circle at 25% 20%,white,transparent 20%),
+    radial-gradient(circle at 75% 70%,#e5fff4,transparent 25%),
+    linear-gradient(135deg,#a5e1d8,#9ed5e9,#c4ebd2);
+  border: 1px solid white;
+  overflow: hidden;
 }
-
-/* =========================
-   PROJECT CARDS
-========================= */
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+.artwork strong { font-size: 46px; letter-spacing: 7px; text-shadow: 0 3px 12px #4c999c66; }
+.artwork span { display: block; letter-spacing: 4px; font-size: 11px; }
+.tag {
+  display: inline-block;
+  background: #e0f5e6;
+  color: #589276;
+  padding: 8px 12px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
+.feature h3 { font-size: 30px; margin: 15px 0 8px; }
+.feature p { color: var(--soft-text); line-height: 1.8; }
 
-.card {
-    padding: 17px;
-    border-radius: 15px;
-
-    background: linear-gradient(
-        145deg,
-        rgba(160,220,255,0.15),
-        rgba(0,25,55,0.4)
-    );
-
-    border: 1px solid rgba(180,225,255,0.3);
-
-    box-shadow:
-        inset 0 1px 1px rgba(255,255,255,0.2),
-        0 5px 15px rgba(0,0,0,0.3);
-
-    transition: 0.25s;
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 14px;
 }
-
-.card:hover {
-    transform: translateY(-5px);
-    border-color: var(--light-blue);
+.card { padding: 20px; }
+.icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg,white,#dff5ed);
+  border: 1px solid white;
+  border-radius: 14px;
+  font-size: 20px;
 }
+.card h3 { font-size: 16px; margin-bottom: 6px; }
+.card p { font-size: 12px; color: var(--soft-text); line-height: 1.7; }
 
-.card h3 {
-    margin-bottom: 5px;
+.about { padding: 30px; }
+.about p { line-height: 1.9; color: var(--soft-text); }
+
+.contact {
+  padding: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
 }
-
-.card p {
-    color: #c5e6f7;
-    line-height: 1.6;
-}
-
-.status {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: bold;
-    color: #a8edff;
-
-    padding: 5px 9px;
-    border-radius: 5px;
-
-    background: rgba(0,130,200,0.3);
-    border: 1px solid rgba(120,210,255,0.4);
-}
-
-/* =========================
-   ABOUT
-========================= */
-
-.about-content {
-    max-width: 750px;
-    line-height: 1.9;
-    color: #d2eafa;
-}
-
-/* =========================
-   CONTACT
-========================= */
-
-.contact-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-/* =========================
-   MUSIC PLAYER
-========================= */
-
-#musicPlayer {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 999;
-
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 12px 17px;
-    border-radius: 12px;
-
-    background: linear-gradient(
-        to bottom,
-        rgba(150,220,255,0.45),
-        rgba(0,60,110,0.9)
-    );
-
-    border: 1px solid #a9eaff;
-
-    box-shadow:
-        inset 0 2px 3px rgba(255,255,255,0.6),
-        0 5px 15px rgba(0,0,0,0.5);
-}
-
-#musicButton {
-    cursor: pointer;
-    border: 1px solid white;
-    border-radius: 7px;
-
-    padding: 8px 13px;
-
-    color: white;
-    font-weight: bold;
-
-    background: linear-gradient(
-        white,
-        #349dd0 50%,
-        #075486
-    );
-
-    text-shadow: 0 1px 3px black;
-}
-
-#musicStatus {
-    font-size: 12px;
-}
-
-/* =========================
-   FOOTER
-========================= */
+.contact p { color: var(--soft-text); font-size: 13px; }
 
 footer {
-    text-align: center;
-    padding: 35px 15px;
-    color: #9bc9e4;
-    font-size: 13px;
+  text-align: center;
+  padding: 40px 10px 100px;
+  color: #85a3a2;
+  font-size: 11px;
 }
 
-/* =========================
-   MOBILE
-========================= */
-
-@media(max-width: 650px) {
-
-    .nav {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    nav {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 5px;
-    }
-
-    nav a {
-        font-size: 12px;
-        padding: 8px;
-    }
-
-    .grid {
-        grid-template-columns: 1fr;
-    }
-
-    section {
-        padding: 20px;
-    }
-
-    .hero {
-        min-height: 320px;
-    }
-
-    #musicPlayer {
-        bottom: 10px;
-        right: 10px;
-    }
+.radio {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 13px;
+  border: 1px solid white;
+  border-radius: 16px;
+  background: rgba(255,255,255,.8);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 25px #4e9a9a30;
+  font-size: 11px;
+  font-weight: bold;
+}
+.radio button {
+  border: 0;
+  border-radius: 10px;
+  padding: 9px 12px;
+  color: white;
+  background: linear-gradient(#9cddd7,#69b9c2);
+  cursor: pointer;
 }
 
+@media(max-width:750px) {
+  .feature { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: repeat(2,1fr); }
+  .hero { padding-top: 75px; }
+}
+@media(max-width:420px) {
+  .cards { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .card { padding: 13px; }
+}
 </style>
 </head>
 
 <body>
-
-<!-- HEADER -->
-
-<header class="glass">
-    <div class="nav">
-
-        <div class="logo">
-            WAVE <span>PRD.</span>
-        </div>
-
-        <nav>
-            <a href="#home">Home</a>
-            <a href="#projects">Projects</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
-        </nav>
-
-    </div>
+<header>
+  <a class="logo" href="#home">〰 WAVE PRD</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#projects">Projects</a>
+    <a href="#creative">Creative</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-
 <main class="container">
-
-<!-- HERO -->
-
-<section id="home" class="hero glass">
-
+  <section class="hero" id="home">
+    <span class="eyebrow">✦ INDEPENDENT CREATIVE STUDIO ✦</span>
     <h1>WAVE PRD</h1>
-
+    <h2>Wave Productions · Made from imagination.</h2>
     <p>
-        Independent creativity. Unlimited possibilities.
-
-        Games, music, art and experiments.
-        One creator, countless ideas.
+      An independent creative studio exploring games, music and digital art.
+      Every project is a chance to experiment, learn and make something worth sharing.
     </p>
+    <a class="button primary" href="#projects">Explore projects →</a>
+    <a class="button" href="#about">About WAVE PRD</a>
+  </section>
 
-    <div>
-        <a class="button" href="#projects">Explore Projects</a>
-        <a class="button" href="#about">About WAVE</a>
+  <section id="projects">
+    <div class="section-title">
+      <h2>Featured project</h2>
+      <p>Something is taking shape.</p>
     </div>
-
-</section>
-
-
-<!-- FEATURED PROJECT -->
-
-<section class="glass">
-
-    <h2>Featured Project</h2>
-
-    <div class="grid">
-
-        <div class="image-placeholder">
-            <span>GORA VR SCREENSHOT</span>
-        </div>
-
-        <div>
-            <span class="status">IN DEVELOPMENT</span>
-
-            <h3>Gora VR</h3>
-
-            <p class="subtitle">
-                An independent VR game project currently
-                in development.
-            </p>
-
-            <a class="button" href="games/gora-vr.html">
-                View Project
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- PROJECTS -->
-
-<section id="projects" class="glass">
-
-    <h2>Our Creative Work</h2>
-
-    <p class="subtitle">
-        A collection of projects, experiments and creations.
-    </p>
-
-    <div class="grid">
-
-        <div class="card">
-
-            <div class="image-placeholder">
-                <span>GAME SCREENSHOTS</span>
-            </div>
-
-            <h3>Games</h3>
-
-            <p>
-                Interactive experiences, game development
-                and experiments.
-            </p>
-
-            <span class="status">GAME DEVELOPMENT</span>
-
-        </div>
-
-
-        <div class="card">
-
-            <div class="image-placeholder">
-                <span>MUSIC ARTWORK</span>
-            </div>
-
-            <h3>Music</h3>
-
-            <p>
-                Original compositions, electronic music
-                and sound experiments.
-            </p>
-
-            <span class="status">MUSIC PRODUCTION</span>
-
-        </div>
-
-
-        <div class="card">
-
-            <div class="image-placeholder">
-                <span>2D ARTWORK</span>
-            </div>
-
-            <h3>2D Art</h3>
-
-            <p>
-                Digital illustrations, graphic design
-                and visual experiments.
-            </p>
-
-            <span class="status">DIGITAL ART</span>
-
-        </div>
-
-
-        <div class="card">
-
-            <div class="image-placeholder">
-                <span>3D RENDERS</span>
-            </div>
-
-            <h3>3D Creations</h3>
-
-            <p>
-                3D modelling, environments, renders
-                and experiments.
-            </p>
-
-            <span class="status">3D ART</span>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- ABOUT -->
-
-<section id="about" class="glass">
-
-    <h2>About WAVE PRD</h2>
-
-    <div class="about-content">
-
+    <article class="glass feature">
+      <div class="artwork">
+        <div><strong>GORA</strong><span>VIRTUAL REALITY</span></div>
+      </div>
+      <div>
+        <span class="tag">IN DEVELOPMENT</span>
+        <h3>Gora VR</h3>
         <p>
-            WAVE PRD stands for Wave Productions.
+          A virtual reality game project currently in development.
+          Follow its progress as the world, gameplay and ideas continue to take shape.
         </p>
+        <a class="button primary" href="games/gora-vr.html">View project →</a>
+      </div>
+    </article>
+  </section>
 
-        <p>
-            An independent creative studio built around
-            imagination, experimentation and ambition.
-        </p>
-
-        <p>
-            Founded by a young creator with big ambitions,
-            WAVE PRD is a place to develop ideas and turn
-            them into real projects.
-        </p>
-
-        <p>
-            From games and music to digital art and
-            3D creations, every project is another
-            opportunity to create something meaningful.
-        </p>
-
-        <h3>Made independently. Driven by creativity.</h3>
-
+  <section id="creative">
+    <div class="section-title">
+      <h2>The creative side</h2>
+      <p>Different mediums. One studio.</p>
     </div>
-
-</section>
-
-
-<!-- CONTACT -->
-
-<section id="contact" class="glass">
-
-    <h2>Get In Touch</h2>
-
-    <p class="subtitle">
-        Interested in WAVE PRD or its projects?
-        Find us through the links below.
-    </p>
-
-    <div class="contact-links">
-
-        <a class="button"
-           href="mailto:Steezus13@proton.me">
-           Email
-        </a>
-
-        <a class="button"
-           href="https://discord.gg/3SEFhgxcsX">
-           Discord
-        </a>
-
-        <a class="button"
-           href="https://github.com/Steezus13">
-           GitHub
-        </a>
-
+    <div class="cards">
+      <article class="glass card">
+        <div class="icon">🎮</div>
+        <h3>Game development</h3>
+        <p>Worlds, mechanics, experiments and playable ideas.</p>
+      </article>
+      <article class="glass card">
+        <div class="icon">♫</div>
+        <h3>Music</h3>
+        <p>Original sounds, tracks and musical experiments.</p>
+      </article>
+      <article class="glass card">
+        <div class="icon">✎</div>
+        <h3>2D art</h3>
+        <p>Illustration, graphic design and visual concepts.</p>
+      </article>
+      <article class="glass card">
+        <div class="icon">◇</div>
+        <h3>3D creations</h3>
+        <p>Models, scenes and occasional 3D experiments.</p>
+      </article>
     </div>
+  </section>
 
-</section>
+  <section id="about">
+    <div class="glass about">
+      <h2>A little about WAVE PRD</h2>
+      <p>
+        WAVE PRD (Wave Productions) is an independent creative studio built around
+        curiosity, experimentation and big ideas. It brings together game development,
+        music and digital art under one roof — a place for projects to grow, change
+        and become something bigger.
+      </p>
+    </div>
+  </section>
 
+  <section id="contact">
+    <div class="glass contact">
+      <div>
+        <h2>Get in touch</h2>
+        <p>Questions, collaborations or just want to follow along?</p>
+      </div>
+      <div>
+        <a class="button" href="mailto:Steezus13@proton.me">Email</a>
+        <a class="button" href="https://discord.gg/3SEFhgxcsX">Discord</a>
+        <a class="button" href="https://github.com/Steezus13">GitHub</a>
+      </div>
+    </div>
+  </section>
 </main>
 
+<footer>© <span id="year"></span> WAVE PRD · WAVE PRODUCTIONS</footer>
 
-<!-- MUSIC PLAYER -->
-
-<div id="musicPlayer" class="glass">
-
-    <button id="musicButton">▶</button>
-
-    <span id="musicStatus">WAVE RADIO · OFF</span>
-
+<div class="radio">
+  <button id="musicToggle" aria-label="Play music">▶</button>
+  <span>WAVE RADIO</span>
 </div>
 
 <audio id="waveMusic" loop preload="none">
-    <source src="Background.mp3" type="audio/mpeg">
+  <source src="Background.mp3" type="audio/mpeg">
 </audio>
 
-
-<!-- FOOTER -->
-
-<footer>
-
-    <div class="logo">
-        WAVE <span>PRD.</span>
-    </div>
-
-    <p>Wave Productions</p>
-
-    <p>Independent creativity. Unlimited possibilities.</p>
-
-    <p>© 2026 WAVE PRD. All rights reserved.</p>
-
-</footer>
-
-
 <script>
+document.getElementById("year").textContent = new Date().getFullYear();
 
 const music = document.getElementById("waveMusic");
-const button = document.getElementById("musicButton");
-const status = document.getElementById("musicStatus");
+const button = document.getElementById("musicToggle");
 
 button.addEventListener("click", async () => {
-
-    if (music.paused) {
-
-        try {
-            await music.play();
-
-            button.textContent = "Ⅱ";
-            status.textContent = "WAVE RADIO · PLAYING";
-
-        } catch (error) {
-
-            status.textContent = "AUDIO UNAVAILABLE";
-
-        }
-
-    } else {
-
-        music.pause();
-
-        button.textContent = "▶";
-        status.textContent = "WAVE RADIO · OFF";
-
+  if (music.paused) {
+    try {
+      await music.play();
+      button.textContent = "Ⅱ";
+      button.setAttribute("aria-label","Pause music");
+    } catch {
+      button.textContent = "▶";
     }
-
+  } else {
+    music.pause();
+    button.textContent = "▶";
+    button.setAttribute("aria-label","Play music");
+  }
 });
-
 </script>
-
 </body>
 </html>
